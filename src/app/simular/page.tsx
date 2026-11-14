@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
-import ContactButton from "@/components/ContactButton";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import FaixaTitulo from "@/components/simulador/FaixaTitulo";
@@ -20,12 +19,17 @@ export default function SimularPage() {
       <Header />
       <Box component="main" sx={{ bgcolor: "background.default", minHeight: "60vh" }}>
         <FaixaTitulo />
-        <Container maxWidth="md" sx={{ pt: { xs: 3, md: 4 }, pb: { xs: 12, md: 8 } }}>
+        {/* "lg" para caber as etapas + o resumo lateral. A folga embaixo do rodapé no celular
+            (mais abaixo) impede que a barra fixa do resumo cubra o fim da página. */}
+        <Container maxWidth="lg" sx={{ pt: { xs: 3, md: 4 }, pb: { xs: 6, md: 8 } }}>
           <Simulador />
         </Container>
       </Box>
-      <Footer />
-      <ContactButton />
+      {/* Sem o botão "Fale Conosco" aqui: o resumo já tem o "Falar no WhatsApp"
+          e, no celular, o botão ficaria por cima da barra do resumo */}
+      <Box sx={{ pb: { xs: 10, md: 0 } }}>
+        <Footer />
+      </Box>
     </>
   );
 }
