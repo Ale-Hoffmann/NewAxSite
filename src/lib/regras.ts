@@ -51,6 +51,11 @@ export function buscarTecido(id: TecidoId | null): Tecido | undefined {
   return tecidos.find((t) => t.id === id);
 }
 
+// Peça em branco, para o cliente começar a preencher
+export function pecaVazia(id: string): PecaDoPedido {
+  return { id, peca: null, versao: null, tipoTrabalho: null, tecido: null, cor: null, quantidades: {}, especiais: [] };
+}
+
 // ---------- Regras 1 e 2: total e mínimo ----------
 
 export function totalDaPeca(peca: PecaDoPedido): number {

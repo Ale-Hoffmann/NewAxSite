@@ -1,31 +1,31 @@
 import type { Metadata } from "next";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
-import Typography from "@mui/material/Typography";
+import ContactButton from "@/components/ContactButton";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import FaixaTitulo from "@/components/simulador/FaixaTitulo";
+import Simulador from "@/components/simulador/Simulador";
 
 export const metadata: Metadata = {
   title: "Simular pedido | AX Serigrafia",
+  description: "Monte o seu pedido de camisetas, polos, regatas e moletons estampados e receba o orçamento da AX Serigrafia.",
 };
 
-// Página provisória: o simulador de pedido é a próxima parte do sistema
+// Página do simulador. Fica como componente de servidor (por causa do metadata);
+// a parte interativa está no <Simulador />, que é um componente de cliente.
 export default function SimularPage() {
   return (
-    <Box component="main" sx={{ minHeight: "100vh", display: "flex", alignItems: "center", bgcolor: "background.default" }}>
-      <Container maxWidth="sm">
-        <Typography sx={{ color: "primary.main", fontWeight: 700, letterSpacing: 1.5, fontSize: 12, textTransform: "uppercase" }}>
-          Em construção
-        </Typography>
-        <Typography variant="h2" component="h1" sx={{ fontSize: { xs: 30, md: 40 }, mt: 1 }}>
-          Simulador de pedido
-        </Typography>
-        <Typography sx={{ color: "text.secondary", mt: 1.5, mb: 3 }}>
-          Em breve você vai montar o pedido por aqui: peça e tamanhos, arte por local de estampa e seus dados.
-        </Typography>
-        <Button href="/" variant="contained" disableElevation>
-          Voltar para o início
-        </Button>
-      </Container>
-    </Box>
+    <>
+      <Header />
+      <Box component="main" sx={{ bgcolor: "background.default", minHeight: "60vh" }}>
+        <FaixaTitulo />
+        <Container maxWidth="md" sx={{ pt: { xs: 3, md: 4 }, pb: { xs: 12, md: 8 } }}>
+          <Simulador />
+        </Container>
+      </Box>
+      <Footer />
+      <ContactButton />
+    </>
   );
 }

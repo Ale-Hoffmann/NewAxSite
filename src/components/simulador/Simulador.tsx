@@ -1,0 +1,76 @@
+"use client";
+
+import { useRef, useState } from "react";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Card from "@mui/material/Card";
+import Typography from "@mui/material/Typography";
+import { pecaVazia, validarEtapa1 } from "@/lib/regras";
+import type { PecaDoPedido } from "@/lib/tipos";
+import TodoTag from "../TodoTag";
+import EtapaPecas from "./EtapaPecas";
+import EtapasNav from "./EtapasNav";
+import ListaDoQueFalta from "./ListaDoQueFalta";
+
+const ETAPAS = ["Peças e quantidades", "Arte", "Seus dados"];
+
+// Componente principal do simulador: guarda o pedido e qual etapa está aberta.
+// É o único com "use client": precisa do navegador para reagir aos cliques e ao que o cliente digita.
+export default function Simulador() {
+  const [pecas, setPecas] = useState<PecaDoPedido[]>(() => [pecaVazia("peca-inicial")]);
+  const [etapa, setEtapa] = useState(0);
+  const [tentouAvancar, setTentouAvancar] = useState(false);
+  const topo = useRef<HTMLDivElement>(null);
+
+  // As regras dizem o que falta em cada etapa (as etapas 2 e 3 chegam nas sub-etapas 3.4 e 3.5)
+  const faltaPorEtapa = [validarEtapa1({ pecas }), [], []];
+  const concluidas = faltaPorEtapa.map((f) => f.length === 0);
+  const liberadas = ETAPAS.map((_, i) => i <= etapa || concluidas.slice(0, i).every(Boolean));
+  const falta = faltaPorEtapa[etapa];
+
+  function irPara(indice: number) {
+    setEtapa(indice);
+    setTentouAvancar(false);
+    topo.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function continuar() {
+    setTentouAvancar(true);
+    if (falta.length === 0 && etapa < ETAPAS.length - 1) irPara(etapa + 1);
+  }
+
+  return (
+    <Box ref={topo} sx={{ display: "flex", flexDirection: "column", gap: 3, scrollMarginTop: 80 }}>
+      <EtapasNav etapas={ETAPAS} atual={etapa} liberadas={liberadas} concluidas={concluidas} onIr={irPara} />
+
+      {etapa === 0 ? (
+        <EtapaPecas pecas={pecas} onChange={setPecas} />
+      ) : (
+        <Card variant="outlined" sx={{ borderRadius: 3, p: 3, display: "flex", flexDirection: "column", gap: 1, alignItems: "flex-start" }}>
+          <TodoTag>em construção</TodoTag>
+          <Typography variant="h3" sx={{ fontSize: 20 }}>
+            {ETAPAS[etapa]}
+          </Typography>
+          <Typography sx={{ color: "text.secondary" }}>Esta etapa ainda está sendo construída.</Typography>
+        </Card>
+      )}
+
+      {etapa === 0 && tentouAvancar && <ListaDoQueFalta itens={falta} />}
+
+      <Box sx={{ display: "flex", justifyContent: "space-between", gap: 1.5 }}>
+        {etapa > 0 ? (
+          <Button variant="outlined" size="large" onClick={() => irPara(etapa - 1)}>
+            Voltar
+          </Button>
+        ) : (
+          <span />
+        )}
+        {etapa < ETAPAS.length - 1 && (
+          <Button variant="contained" size="large" disableElevation onClick={continuar} sx={{ minWidth: 160 }}>
+            Continuar
+          </Button>
+        )}
+      </Box>
+    </Box>
+  );
+}

@@ -10,9 +10,11 @@ Site da AX Serigrafia ("Sua ideia em estampa"), a serigrafia do pai do Alexandre
 3. **Painel do admin** (`/admin`): área com login para o pai acompanhar pedidos, status, histórico e clientes.
 
 ## Especificação
-A especificação completa fica no Obsidian do Alexandre:
-`C:\Users\alexa\OneDrive\Documentos\Obsidian Vault\AxSiteDocumantation\Especificação do Site AX.md`
-Leia antes de implementar regras de negócio. Itens com ❓ ainda não foram decididos: pergunte em vez de assumir.
+A documentação fica no Obsidian do Alexandre, em `C:\Users\alexa\OneDrive\Documentos\Obsidian Vault\AxSiteDocumantation\`:
+- `Especificação do Site AX.md`: regras de negócio (vence em caso de conflito)
+- `Modelo de dados.md`: tabelas do banco
+- `Guia de construção do Simulador.md`: como construir o `/simular`, passo a passo
+Leia antes de implementar. Itens com ❓ ainda não foram decididos: pergunte em vez de assumir.
 
 ## Stack
 - Next.js (App Router, TypeScript, pasta `src/`)
