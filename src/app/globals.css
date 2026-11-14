@@ -2,7 +2,12 @@
 html,
 body {
   max-width: 100vw;
-  /* "clip" em vez de "hidden": não quebra o cabeçalho fixo (position: sticky) */
+}
+
+body {
+  /* Só no body (não no html): assim a trava de rolagem do MUI funciona
+     quando uma lista de opções está aberta.
+     "clip" em vez de "hidden": não quebra o cabeçalho fixo (position: sticky) */
   overflow-x: clip;
 }
 
