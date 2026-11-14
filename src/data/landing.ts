@@ -5,14 +5,14 @@
 export type PieceShape = "tee" | "polo" | "tank" | "hoodie";
 
 export const navLinks = [
-  { label: "Início", href: "#inicio" },
-  { label: "Sobre Nós", href: "#sobre" },
-  { label: "Serviços", href: "#servicos" },
-  { label: "Depoimentos", href: "#depoimentos" },
-  { label: "Contato", href: "#contato" },
+  { label: "Início", href: "/#inicio" },
+  { label: "Sobre Nós", href: "/#sobre" },
+  { label: "Serviços", href: "/#servicos" },
+  { label: "Depoimentos", href: "/#depoimentos" },
+  { label: "Contato", href: "/#contato" },
 ];
 
-// A DEFINIR: telefone, e-mail, endereço, horário e redes sociais reais
+// WhatsApp confirmado (13/11/2026). A DEFINIR: e-mail, endereço, horário e redes sociais reais
 export const contact = {
   whatsapp: "(51) 98051-2920",
   // Link que abre a conversa no WhatsApp: wa.me/ + 55 (Brasil) + DDD + número, só dígitos
