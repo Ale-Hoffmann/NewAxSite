@@ -75,11 +75,15 @@ export type PecaDoPedido = {
 
 // Só o nome e o tamanho: o arquivo em si fica na tela (e depois vai para o servidor)
 export type ArquivoArte = {
+  id: string; // para remover o arquivo certo da lista
   nome: string;
   tamanhoBytes: number;
 };
 
 export type ArtesPorLocal = Partial<Record<LocalId, ArquivoArte[]>>;
+
+// Observação de cada local (ex.: Peito: "logo em branco, 10 cm"), além da observação geral do pedido
+export type ObservacoesPorLocal = Partial<Record<LocalId, string>>;
 
 export type DadosCliente = {
   nome: string;
@@ -93,6 +97,7 @@ export type DadosCliente = {
 export type Pedido = {
   pecas: PecaDoPedido[];
   artes: ArtesPorLocal; // as artes valem para o pedido todo, não para uma peça
-  observacoes: string;
+  observacoes: string; // observação geral (prazo, entrega, ideia geral)
+  observacoesPorLocal: ObservacoesPorLocal;
   cliente: DadosCliente;
 };

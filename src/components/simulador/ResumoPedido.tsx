@@ -121,11 +121,11 @@ export default function ResumoPedido({ pecas, artes }: Props) {
 
       <Divider />
 
-      {/* Artes (os envios chegam na etapa 2) */}
+      {/* Artes: cada local com a quantidade de arquivos, ex.: "Peito (2)" */}
       <Box>
         <Typography sx={{ fontSize: 14, fontWeight: 700, mb: 0.5 }}>Locais com arte</Typography>
         <Typography sx={{ fontSize: 14, color: "text.secondary" }}>
-          {locaisComArte.length > 0 ? locaisComArte.map((l) => l.nome).join(" · ") : "Nenhuma arte enviada ainda."}
+          {locaisComArte.length > 0 ? locaisComArte.map((l) => `${l.nome} (${artes[l.id]?.length})`).join(" · ") : "Nenhuma arte enviada ainda."}
         </Typography>
       </Box>
 

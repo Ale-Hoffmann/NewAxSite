@@ -13,6 +13,7 @@ import type {
   LocalDeEstampa,
   LocalId,
   ModeloDePeca,
+  ObservacoesPorLocal,
   Pedido,
   PecaDoPedido,
   PecaId,
@@ -189,17 +190,23 @@ export function opcoesLocais(pedido: Pick<Pedido, "pecas" | "artes">): OpcaoLoca
   });
 }
 
-// Regra 7: se a camiseta completa deixou de valer, tira os arquivos dela
-// e devolve os nomes removidos para a tela avisar o cliente
-export function limparArtesInvalidas(pedido: Pick<Pedido, "pecas" | "artes">): {
+// Regra 7: se a camiseta completa deixou de valer, tira os arquivos e a observação dela
+// e devolve o que saiu (nomes dos arquivos e "observação") para a tela avisar o cliente
+export function limparArtesInvalidas(pedido: Pick<Pedido, "pecas" | "artes" | "observacoesPorLocal">): {
   artes: ArtesPorLocal;
+  observacoesPorLocal: ObservacoesPorLocal;
   removidos: string[];
 } {
-  if (completaDisponivel(pedido.pecas) || !temArquivos(pedido.artes, "completa")) {
-    return { artes: pedido.artes, removidos: [] };
+  const temObservacao = (pedido.observacoesPorLocal.completa ?? "").trim().length > 0;
+  if (completaDisponivel(pedido.pecas) || (!temArquivos(pedido.artes, "completa") && !temObservacao)) {
+    return { artes: pedido.artes, observacoesPorLocal: pedido.observacoesPorLocal, removidos: [] };
   }
-  const { completa = [], ...resto } = pedido.artes;
-  return { artes: resto, removidos: completa.map((a) => a.nome) };
+  const { completa = [], ...artes } = pedido.artes;
+  const observacoesPorLocal = { ...pedido.observacoesPorLocal };
+  delete observacoesPorLocal.completa;
+  const removidos = completa.map((a) => a.nome);
+  if (temObservacao) removidos.push("observação");
+  return { artes, observacoesPorLocal, removidos };
 }
 
 // Regra 8: regata + arte na manga é permitido, mas com aviso no resumo
@@ -271,9 +278,11 @@ export function validarPeca(peca: PecaDoPedido): string[] {
 
 // ---------- Regra 14: arte ou descrição ----------
 
-export function temArteOuDescricao(pedido: Pick<Pedido, "artes" | "observacoes">): boolean {
+// A descrição pode estar na observação geral ou na de qualquer local (decidido em 29/11/2026)
+export function temArteOuDescricao(pedido: Pick<Pedido, "artes" | "observacoes" | "observacoesPorLocal">): boolean {
   const temArte = Object.values(pedido.artes).some((lista) => (lista?.length ?? 0) > 0);
-  return temArte || pedido.observacoes.trim().length > 0;
+  const temDescricaoNoLocal = Object.values(pedido.observacoesPorLocal).some((texto) => (texto ?? "").trim().length > 0);
+  return temArte || pedido.observacoes.trim().length > 0 || temDescricaoNoLocal;
 }
 
 // ---------- Etapa 3: dados do cliente ----------
@@ -309,7 +318,7 @@ export function validarEtapa1(pedido: Pick<Pedido, "pecas">): string[] {
   return falta;
 }
 
-export function validarEtapa2(pedido: Pick<Pedido, "artes" | "observacoes">): string[] {
+export function validarEtapa2(pedido: Pick<Pedido, "artes" | "observacoes" | "observacoesPorLocal">): string[] {
   return temArteOuDescricao(pedido) ? [] : [AVISOS.semArteNemDescricao];
 }
 
